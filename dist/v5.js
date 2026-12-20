@@ -26,22 +26,23 @@ const V5_MODES={
  ex:{name:'Ex mal resolvido',range:[35,60],frequency:[3,5],types:['flag','cheat','kiss','prefer','twist','lie','nofilter']},
  personalizado:{name:'Personalizado',range:[35,60],frequency:[3,6],types:V5_PLAY}
 };
+const V5_BOSS_PHASES=8,V5_BOSS_HP=100,V5_BOSS_DAMAGE=20;
 const V5_BOSSES=[
- ['demonio','Demônio do Rolê','😈','Comum',['likely','cancel','prefer','duel','quiz'],'Chegou pra bagunçar a mesa.',0],
- ['ex','O Ex','💔','Comum',['cheat','flag','lie','prefer','twist'],'Superou mesmo?',5],
- ['fofoca','A Fofoqueira','🐍','Comum',['likely','tribunal','lie','three','twist'],'O grupo sabe de tudo.',3],
- ['palhaco','O Palhaço','🤡','Comum',['cancel','duel','price','likely','prefer'],'A dignidade ficou em casa.',7],
- ['sabichao','O Sabichão','🧠','Comum',['quiz','quiz','quiz','quiz','quiz'],'Cadê o gênio da mesa?',2],
- ['juiz','O Juiz','⚖','Comum',['tribunal','flag','cheat','cancel','likely'],'A sessão começou.',4],
- ['fantasma','O Fantasma','👻','Comum',['lie','three','twist','prefer','likely'],'Oi, sumido.',9],
- ['mentiroso','O Mentiroso','🤥','Raro',['lie','three','tribunal','lie','three'],'A verdade é um detalhe.',1],
- ['redflag','A Red Flag','🚩','Raro',['flag','cheat','tribunal','prefer','twist'],'O aviso nunca foi tão grande.',6],
- ['soberano','O Soberano','👑','Raro',['likely','duel','tribunal','cancel','quiz'],'A mesa é o reino.',8],
- ['mercenario','O Mercenário','💸','Raro',['price','prefer','duel','price','quiz'],'Quanto vale a tua dignidade?',10],
- ['proibidao','O Proibidão','🔥','Épico',['nofilter','lie','kiss','prefer','twist'],'Somente para adultos.',11,true],
- ['manipulador','O Manipulador','🎭','Épico',['twist','lie','three','tribunal','twist'],'A história mudou de novo.',12],
- ['apostador','O Sortudo','🎲','Épico',['duel','prefer','quiz','likely','three'],'Só tem sorte quem participa.',13],
- ['supremo','Caos Supremo','💀','Lendário',['likely','duel','quiz','tribunal','twist'],'Ninguém sabe o que vem depois.',14]
+ ['demonio','Demônio do Rolê','😈','Comum',['likely','cancel','prefer','duel','quiz','likely','duel','quiz'],'Chegou pra bagunçar a mesa.',0],
+ ['ex','O Ex','💔','Comum',['cheat','flag','lie','prefer','twist','flag','prefer','cheat'],'Superou mesmo?',5],
+ ['fofoca','A Fofoqueira','🐍','Comum',['likely','tribunal','lie','three','twist','three','likely','lie'],'O grupo sabe de tudo.',3],
+ ['palhaco','O Palhaço','🤡','Comum',['cancel','duel','price','likely','prefer','duel','price','cancel'],'A dignidade ficou em casa.',7],
+ ['sabichao','O Sabichão','🧠','Comum',['quiz','quiz','quiz','quiz','quiz','quiz','quiz','quiz'],'Cadê o gênio da mesa?',2],
+ ['juiz','O Juiz','⚖','Comum',['tribunal','flag','cheat','cancel','likely','cheat','tribunal','flag'],'A sessão começou.',4],
+ ['fantasma','O Fantasma','👻','Comum',['lie','three','twist','prefer','likely','three','lie','twist'],'Oi, sumido.',9],
+ ['mentiroso','O Mentiroso','🤥','Raro',['lie','three','tribunal','lie','three','lie','three','tribunal'],'A verdade é um detalhe.',1],
+ ['redflag','A Red Flag','🚩','Raro',['flag','cheat','tribunal','prefer','twist','cheat','flag','prefer'],'O aviso nunca foi tão grande.',6],
+ ['soberano','O Soberano','👑','Raro',['likely','duel','tribunal','cancel','quiz','duel','likely','quiz'],'A mesa é o reino.',8],
+ ['mercenario','O Mercenário','💸','Raro',['price','prefer','duel','price','quiz','price','quiz','prefer'],'Quanto vale a tua dignidade?',10],
+ ['proibidao','O Proibidão','🔥','Épico',['nofilter','lie','kiss','prefer','twist','nofilter','kiss','lie'],'Somente para adultos.',11,true],
+ ['manipulador','O Manipulador','🎭','Épico',['twist','lie','three','tribunal','twist','lie','three','twist'],'A história mudou de novo.',12],
+ ['apostador','O Sortudo','🎲','Épico',['duel','prefer','quiz','likely','three','quiz','prefer','duel'],'Só tem sorte quem participa.',13],
+ ['supremo','Caos Supremo','💀','Lendário',['likely','duel','quiz','tribunal','twist','quiz','lie','duel'],'Ninguém sabe o que vem depois.',14]
 ];
 const V5_CARDS={rei:['👑','Rei da rodada','Escolha a categoria da próxima carta.'],imune:['🛡','Imunidade','Ative proteção contra um registro simbólico.'],troca:['🔄','Troca de papéis','Escolha outro participante em uma rodada individual.'],migue:['👁','Sem migué','Convide o grupo a contar a história por trás da última rodada.'],coringa:['🃏','Coringa','Troque a carta atual sem registrar uma penalidade.'],duplo:['⚡','Evento duplo','Dispare duas modalidades especiais consecutivas.']};
 const V5_DEFAULT={v5mode:'resenha',v5enabled:true,v5bosses:true,v5cards:true,v5rules:true,v5rivalry:true,v5late:false,v5minutes:'35,60',v5selected:[...V5_PLAY],v5frequency:'3,6'};
@@ -64,12 +65,12 @@ function v5StartEvent(type){if(!st||st.event||st.v5Event||st.v5Boss)return false
 function v5SetRule(){let q=v5Draw('rules');if(q){st.v5Rules={q,expires:st.round+4,violations:0};st.v5RuleAt=st.round+rand(12,19);notify('Nova regra temporária!')}}
 function v5BossEligible(){return V5_BOSSES.filter(b=>!b[7]||saved.settings.adult)}
 function v5BossPick(){let available=v5BossEligible().filter(b=>!st.v5UsedBoss.includes(b[0]));if(!available.length){st.v5UsedBoss=[];available=v5BossEligible()}const weights={Comum:60,Raro:30,'Épico':9,'Lendário':1};let tiers=[...new Set(available.map(b=>b[3]))];let x=Math.random()*sum(tiers,t=>weights[t]),tier=tiers[0];for(const t of tiers){x-=weights[t];if(x<0){tier=t;break}}return pick(available.filter(b=>b[3]===tier))}
-function v5Encounter(){if(st.event||st.v5Event||st.v5Boss)return;const b=v5BossPick();st.v5UsedBoss.push(b[0]);st.v5Boss={id:b[0],phase:0,hp:100,stage:'intro'};st.v5BossAt=st.round+rand(...v5Range());persist();render()}
+function v5Encounter(){if(st.event||st.v5Event||st.v5Boss)return;const b=v5BossPick();st.v5UsedBoss.push(b[0]);st.v5Boss={id:b[0],phase:0,hp:V5_BOSS_HP,stage:'intro'};st.v5BossAt=st.round+rand(...v5Range());persist();render()}
 function v5BossDef(){return V5_BOSSES.find(b=>b[0]===st.v5Boss?.id)}
 function v5BossPhase(){const b=v5BossDef();if(!b)return;let type=b[4][st.v5Boss.phase];if(type!=='quiz'&&!v5Eligible(type).length)type='quiz';v5Create(type,true)}
 function v5BossFinish(skip=false){const b=v5BossDef(),boss=st.v5Boss;if(!b||!boss)return;const win=!skip&&boss.hp===0;boss.stage='end';boss.win=win;st.v5BossLog.push({id:b[0],win,at:Date.now(),hp:boss.hp});saved.v5Collection=saved.v5Collection||{};let c=saved.v5Collection[b[0]]||{encounters:0,wins:0};c.encounters++;if(win){c.wins++;st.v5XP+=100;st.players.forEach(p=>p.v5Score+=20);v5Reward(v5Player())}saved.v5Collection[b[0]]=c;st.v5Event=null;persist();render()}
 function v5Complete(ok=true,ids=[],penalty=false){const e=st.v5Event;if(!e)return;snapshot();if(e.type==='quiz'&&e.stage===1&&ids[0]){const p=v5P(ids[0]);if(p){if(ok)p.correct++;else p.wrong++}}if(ok){st.v5XP+=15;ids.forEach(id=>{let p=v5P(id);if(p)p.v5Score+=10})}else if(penalty&&!e.boss&&ids.length===1){const p=v5P(ids[0]);if(p)addPenalty(p)}
-st.log.push({type:'v5-'+e.type,item:e.q?.id,player:ids[0],choice:e.choice,ok});st.events++;st.v5Event=null;if(st.v5Boss?.stage==='fight'){if(ok)st.v5Boss.hp=Math.max(0,st.v5Boss.hp-20);st.v5Boss.phase++;if(st.v5Boss.phase>=5){v5BossFinish();return}v5BossPhase()}else if(st.v5Queue>0){st.v5Queue--;v5Create(pick(v5Allowed())||'likely')}persist();beep();render()}
+st.log.push({type:'v5-'+e.type,item:e.q?.id,player:ids[0],choice:e.choice,ok});st.events++;st.v5Event=null;if(st.v5Boss?.stage==='fight'){if(ok)st.v5Boss.hp=Math.max(0,st.v5Boss.hp-V5_BOSS_DAMAGE);st.v5Boss.phase++;if(st.v5Boss.hp===0||st.v5Boss.phase>=V5_BOSS_PHASES){v5BossFinish();return}v5BossPhase()}else if(st.v5Queue>0){st.v5Queue--;v5Create(pick(v5Allowed())||'likely')}persist();beep();render()}
 function v5Tick(){if(!st)return;v5Init(st);if(st.v5Rules&&st.round>=st.v5Rules.expires)st.v5Rules=null;
 if(st.v5Rival&&st.round>=st.v5Rival.end){const r=st.v5Rival,a=v5P(r.ids[0]),b=v5P(r.ids[1]);if(a&&b){const da=a.v5Score-r.scores[0],db=b.v5Score-r.scores[1];if(da!==db){let p=da>db?a:b;p.v5Score+=15;notify('Rivalidade: '+p.name+' venceu!')}else notify('Rivalidade terminou empatada.')}st.v5Rival=null}
 if(st.event||st.v5Event||st.v5Boss){persist();return}
@@ -92,9 +93,9 @@ function v5PlayerBadge(id){const p=v5P(id);return p?'<div class="v5-person">'+av
 function v5Choices(opts,action='v5choice'){return '<div class="v5-choices">'+opts.map((x,i)=>btn(esc(x),action,'v5-choice','data-i="'+i+'"')).join('')+'</div>'}
 function v5PeopleOptions(ids=st.players.map(p=>p.id),action='v5person'){return '<div class="v5-person-grid">'+ids.map(id=>{const p=v5P(id);return p?btn(avatar(p)+'<span>'+esc(p.name)+'</span>',action,'party-token','data-id="'+id+'"'):''}).join('')+'</div>'}
 function v5BossArt(b){const i=V5_BOSSES.findIndex(x=>x[0]===b[0]);return '<div class="boss-portrait" role="img" aria-label="'+esc(b[1])+'" style="--bx:'+((i%5)*25)+'%;--by:'+(Math.floor(i/5)*50)+'%"></div>'}
-function v5BossHeader(){const b=v5BossDef(),s=st.v5Boss;if(!b||!s)return '';return '<div class="v5-boss-hud '+b[3].toLowerCase()+'"><span>'+b[2]+' '+esc(b[1])+'</span><span>'+s.hp+' / 100 HP'+(s.stage==='fight'?' · Fase '+(s.phase+1)+'/5':'')+'</span><div class="v5-hp"><i style="width:'+s.hp+'%"></i></div></div>'}
+function v5BossHeader(){const b=v5BossDef(),s=st.v5Boss;if(!b||!s)return '';return '<div class="v5-boss-hud '+b[3].toLowerCase()+'"><span>'+b[2]+' '+esc(b[1])+'</span><span>'+s.hp+' / '+V5_BOSS_HP+' HP'+(s.stage==='fight'?' · Fase '+(s.phase+1)+'/'+V5_BOSS_PHASES:'')+'</span><div class="v5-hp"><i style="width:'+s.hp+'%"></i></div></div>'}
 function v5Shell(card){return '<section class="match-screen v5-special"><div class="arena-hud"><div class="round-token"><span>RODADA</span><strong>'+st.round+'</strong></div>'+levelHud()+'<div class="match-mode"><span>MODO</span><b>'+esc(v5mode().name)+'</b>'+(alcoholic()?'<strong>'+sum(st.players,p=>p.penalties||0)+' <small>shots da regra</small></strong>':'')+'</div></div>'+v5BossHeader()+card+'</section>'}
-function v5BossView(){const b=v5BossDef(),s=st.v5Boss;if(!b||!s)return '';const end=s.stage==='end';return v5Shell('<section class="v5-boss-screen '+b[3].toLowerCase()+'"><div class="boss-rarity">'+(end?(s.win?'VITÓRIA':'BOSS ESCAPOU'):'ENCONTRO '+esc(b[3]).toUpperCase())+'</div>'+v5BossArt(b)+'<h2>'+esc(b[1])+'</h2><p>'+esc(end?(s.win?'Boss derrotado! +100 XP para a mesa.':'Ele pode voltar em outra partida.'):b[5])+'</p>'+(end?btn('Continuar a resenha','v5bossclose','primary full'):btn('Enfrentar boss','v5bossaccept','primary full')+btn('Agora não','v5bossdecline','ghost full'))+'</section>')}
+function v5BossView(){const b=v5BossDef(),s=st.v5Boss;if(!b||!s)return '';const end=s.stage==='end';return v5Shell('<section class="v5-boss-screen '+b[3].toLowerCase()+'"><div class="boss-rarity">'+(end?(s.win?'VITÓRIA':'BOSS ESCAPOU'):'ENCONTRO '+esc(b[3]).toUpperCase())+'</div>'+v5BossArt(b)+'<h2>'+esc(b[1])+'</h2><p>'+esc(end?(s.win?'Boss derrotado! +100 XP para a mesa.':s.phase>=V5_BOSS_PHASES?'O boss escapou com '+s.hp+' HP. Ele pode voltar em outra partida.':'Ele pode voltar em outra partida.'):b[5])+'</p>'+(!end?'<p class="muted">8 fases • 20 HP por acerto • 5 acertos para vencer.</p>':'')+(end?btn('Continuar a resenha','v5bossclose','primary full'):btn('Enfrentar boss','v5bossaccept','primary full')+btn('Agora não','v5bossdecline','ghost full'))+'</section>')}
 function v5EventView(){const e=st.v5Event;if(!e)return '';const t=V5_TYPES[e.type],q=e.type==='nofilter'&&e.q.id?(V5_BANKS.nofilter.find(x=>x.id===e.q.id)||e.q):e.q,kind=e.type==='quiz'?'quiz':t?.kind;let title=t?.name||({roulette:'Roleta do caos',mystery:'Rodada misteriosa',inversion:'Inversão',category:'Roleta de categorias',quiz:'Conhecimentos gerais'}[e.type]),icon=t?.icon||({roulette:'🎰',mystery:'❔',inversion:'🔄',category:'🎡',quiz:'🧠'}[e.type]);
 let content='<div class="v5-event-label">'+icon+' '+esc(title)+(q.ageRating===18?' <span class="badge adult-badge">+18</span>':'')+'</div>'+(e.ids.length?'<div class="v5-drawn">'+e.ids.map(v5PlayerBadge).join(e.ids.length>1?'<strong>VS</strong>':'')+'</div>':'')+'<h2>'+esc(kind==='kiss'?'Escolha quem você beija, casa e bloqueia.':(q.shortText||q.text))+'</h2>'+(q.comment?'<p class="comment">'+esc(q.comment)+'</p>':'');
 if(e.type==='roulette'||e.type==='mystery')content+=btn(e.type==='mystery'?'Revelar evento':'Girar roleta','v5spin','primary full');
@@ -149,10 +150,10 @@ else if(a==='v5skip')v5Complete(false,[],false)
 else if(a==='v5quiz'){e.correct=e.q.options[i]===e.q.answer;e.stage=1;persist();render()}
 else if(a==='v5quiznext')v5Complete(e.correct,e.ids,!e.correct)
 else if(a==='v5choice'){if(kind==='lie'||kind==='three'){e.choice=(kind==='lie'?['Verdade','Mentira']:['História 1','História 2','História 3'])[i];e.stage=1;persist();render()}else if(kind==='single'){e.choice=t.options[i];const ok=i===0||e.type==='tribunal';v5Complete(ok,e.ids,!ok)}else{e.choice=(e.q.options||t.options||[])[i];v5Complete(true,e.ids)}}
-else if(a==='v5reveal'){const answer=kind==='lie'?['Verdade','Mentira'][i]:['História 1','História 2','História 3'][i];const ok=e.choice===answer;notify(ok?'A mesa acertou!':'A mesa errou!');v5Complete(true,ok?st.players.map(p=>p.id).filter(x=>!e.ids.includes(x)):e.ids)}
+else if(a==='v5reveal'){const answer=kind==='lie'?['Verdade','Mentira'][i]:['História 1','História 2','História 3'][i];const ok=e.choice===answer;notify(ok?'A mesa acertou!':'A mesa errou!');v5Complete(e.boss?ok:true,ok?st.players.map(p=>p.id).filter(x=>!e.ids.includes(x)):e.ids)}
 return true}
 function v5SetCategory(c){const pool=eligible().filter(q=>q.category===c);if(pool.length){const q=pick(pool.filter(q=>!st.used.includes(q.id)).length?pool.filter(q=>!st.used.includes(q.id)):pool);st.q=q.id;st.used.push(q.id);selected.clear();notify('Categoria: '+c)}}
 function v5PowerView(){const e=v5PendingPower;if(!e)return v5CardsView();return v5Modal(V5_CARDS[e.key][1],e.key==='rei'?'<div class="chips">'+saved.settings.categories.map(c=>btn(esc(c),'v5powerselect','','data-c="'+esc(c)+'"')).join('')+'</div>':v5PeopleOptions(st.players.filter(p=>!st.v5Event?.ids.includes(p.id)&&p.id!==st.event?.player).map(p=>p.id),'v5powerselect'))}
 const v5BaseOpen=open;open=function(s){let before=screen;v5BaseOpen(s);if(before!==s&&typeof window.scrollTo==='function')window.scrollTo(0,0)};
-const v5BaseHelp=helpView;helpView=function(){return v5BaseHelp()+'<section class="glass"><h3>Expansão V5</h3><p>As modalidades extras aparecem aleatoriamente ou podem ser sorteadas em Eventos. A mesa responde em voz alta e qualquer jogador registra o resultado. Bosses são encontros raros de cinco provas; completar uma prova dá 20 de dano. A qualquer momento, é possível pular. Cartas e XP não dependem de consumir bebidas.</p></section>'};
+const v5BaseHelp=helpView;helpView=function(){return v5BaseHelp()+'<section class="glass"><h3>Expansão V5</h3><p>As modalidades extras aparecem aleatoriamente ou podem ser sorteadas em Eventos. A mesa responde em voz alta e qualquer jogador registra o resultado. Bosses têm até 8 fases e 100 HP. Cada prova concluída ou resposta correta vale 20 de dano; são necessários 5 acertos para vencer. Erros e pulos não causam dano. A luta termina ao zerar o HP ou ao fim das 8 fases. Cartas e XP não dependem de consumir bebidas.</p></section>'};
 render();

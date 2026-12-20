@@ -68,3 +68,7 @@ O jogo é presencial, não multiplayer remoto sincronizado. Nomes e progresso fi
 ## Projeto
 
 Leonardo da Silva Alves — concepção e direção do projeto, desenvolvido iterativamente com assistência de IA.
+
+## Atualização dos bosses
+
+Todos os 15 bosses têm 100 HP e até 8 fases. Cada acerto ou prova concluída causa 20 HP de dano. São necessários 5 sucessos para vencer, com margem para 3 erros ou pulos. A luta termina assim que o HP chega a zero ou após a oitava fase.
