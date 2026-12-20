@@ -1,24 +1,24 @@
 /* V7 — readable single-device arcade, expression sprites, distinct event atmospheres. */
 :root{--v7-ink:#090e20;--v7-gold:#ffd48a;--v7-mint:#79e8c0;--v7-blue:#85bcff}
-.v7-avatar{background-image:url('v71-avatars-idle.webp');background-size:400% 300%;background-position:var(--ax) var(--ay);background-color:#101625;image-rendering:auto;border:1px solid #536281;isolation:isolate;position:relative;overflow:visible}
-.v7-avatar[data-pose=drawn][data-reaction=idle]{background-image:url('v71-avatars-shock.webp');border-color:#f9c66f}
-.v7-avatar[data-pose=focus][data-reaction=idle]{background-image:url('v71-avatars-focus.webp');border-color:#c784ff}
-.v7-avatar[data-reaction=celebrate]{background-image:url('v71-avatars-win.webp');border-color:#72e4a4;box-shadow:0 0 18px #63f3b65c;animation:v7-avatar-win .72s cubic-bezier(.2,.8,.3,1) both}
-.v7-avatar[data-reaction=penalty]{background-image:url('v71-avatars-shock.webp');border-color:#ff7891;box-shadow:0 0 18px #fb71854d;animation:v7-avatar-shock .42s ease-out both}
-.v7-avatar[data-reaction=sad]{background-image:url('v71-avatars-sad.webp');border-color:#f19a9f;box-shadow:0 0 13px #e3798a44;animation:v7-avatar-sad .52s ease-out both}
-.v7-avatar[data-reaction=relieved]{background-image:url('v71-avatars-relief.webp');border-color:#8bc8ed;box-shadow:0 0 12px #7ec9f442;animation:v7-avatar-relief .55s ease-out both}
+.v7-avatar{background-image:url('v72-avatars-idle.webp');background-size:400% 300%;background-position:var(--ax) var(--ay);background-color:#101625;image-rendering:auto;border:1px solid #536281;isolation:isolate;position:relative;overflow:visible}
+.v7-avatar[data-pose=drawn][data-reaction=idle]{background-image:url('v72-avatars-shock.webp');border-color:#f9c66f}
+.v7-avatar[data-pose=focus][data-reaction=idle]{background-image:url('v72-avatars-focus.webp');border-color:#c784ff}
+.v7-avatar[data-reaction=celebrate]{background-image:url('v72-avatars-win.webp');border-color:#72e4a4;box-shadow:0 0 18px #63f3b65c;animation:v7-avatar-win .72s cubic-bezier(.2,.8,.3,1) both}
+.v7-avatar[data-reaction=penalty]{background-image:url('v72-avatars-shock.webp');border-color:#ff7891;box-shadow:0 0 18px #fb71854d;animation:v7-avatar-shock .42s ease-out both}
+.v7-avatar[data-reaction=sad]{background-image:url('v72-avatars-sad.webp');border-color:#f19a9f;box-shadow:0 0 13px #e3798a44;animation:v7-avatar-sad .52s ease-out both}
+.v7-avatar[data-reaction=relieved]{background-image:url('v72-avatars-relief.webp');border-color:#8bc8ed;box-shadow:0 0 12px #7ec9f442;animation:v7-avatar-relief .55s ease-out both}
 .v7-avatar[data-reaction=celebrate]::after,.v7-avatar[data-reaction=penalty]::after{content:"";position:absolute;inset:-8px;border:2px solid currentColor;border-radius:inherit;pointer-events:none;color:#8bf2bd;animation:v7-ring .8s ease-out both}
 .v7-avatar[data-reaction=penalty]::after{color:#ff92aa;animation-duration:.5s}
-@keyframes v7-avatar-win{0%{transform:translateY(1px) scale(.93);background-image:url('v71-avatars-focus.webp')}20%{transform:translateY(-7px) scale(1.1);background-image:url('v71-avatars-win.webp')}66%{transform:translateY(1px) scale(1.02);background-image:url('v71-avatars-win.webp')}100%{transform:translateY(0);background-image:url('v71-avatars-win.webp')}}
-@keyframes v7-avatar-shock{0%{transform:scale(.96);background-image:url('v71-avatars-idle.webp')}45%{transform:translateX(-2px) scale(1.12);background-image:url('v71-avatars-shock.webp')}100%{transform:none;background-image:url('v71-avatars-shock.webp')}}
-@keyframes v7-avatar-sad{0%{transform:translateY(-3px);background-image:url('v71-avatars-shock.webp')}100%{transform:none;background-image:url('v71-avatars-sad.webp')}}
-@keyframes v7-avatar-relief{0%{transform:scale(1.07);background-image:url('v71-avatars-shock.webp')}100%{transform:none;background-image:url('v71-avatars-relief.webp')}}
+@keyframes v7-avatar-win{0%{transform:translateY(1px) scale(.93);background-image:url('v72-avatars-focus.webp')}20%{transform:translateY(-7px) scale(1.1);background-image:url('v72-avatars-win.webp')}66%{transform:translateY(1px) scale(1.02);background-image:url('v72-avatars-win.webp')}100%{transform:translateY(0);background-image:url('v72-avatars-win.webp')}}
+@keyframes v7-avatar-shock{0%{transform:scale(.96);background-image:url('v72-avatars-idle.webp')}45%{transform:translateX(-2px) scale(1.12);background-image:url('v72-avatars-shock.webp')}100%{transform:none;background-image:url('v72-avatars-shock.webp')}}
+@keyframes v7-avatar-sad{0%{transform:translateY(-3px);background-image:url('v72-avatars-shock.webp')}100%{transform:none;background-image:url('v72-avatars-sad.webp')}}
+@keyframes v7-avatar-relief{0%{transform:scale(1.07);background-image:url('v72-avatars-shock.webp')}100%{transform:none;background-image:url('v72-avatars-relief.webp')}}
 @keyframes v7-ring{0%{opacity:.9;transform:scale(.88)}100%{opacity:0;transform:scale(1.35)}}
-.reduce .v7-avatar,.reduce .v7-avatar[data-reaction=idle]{background-image:url('v71-avatars-idle.webp')!important}
-.reduce .v7-avatar[data-reaction=celebrate]{background-image:url('v71-avatars-win.webp')!important}
-.reduce .v7-avatar[data-reaction=penalty]{background-image:url('v71-avatars-shock.webp')!important}
-.reduce .v7-avatar[data-reaction=sad]{background-image:url('v71-avatars-sad.webp')!important}
-.reduce .v7-avatar[data-reaction=relieved]{background-image:url('v71-avatars-relief.webp')!important}
+.reduce .v7-avatar,.reduce .v7-avatar[data-reaction=idle]{background-image:url('v72-avatars-idle.webp')!important}
+.reduce .v7-avatar[data-reaction=celebrate]{background-image:url('v72-avatars-win.webp')!important}
+.reduce .v7-avatar[data-reaction=penalty]{background-image:url('v72-avatars-shock.webp')!important}
+.reduce .v7-avatar[data-reaction=sad]{background-image:url('v72-avatars-sad.webp')!important}
+.reduce .v7-avatar[data-reaction=relieved]{background-image:url('v72-avatars-relief.webp')!important}
 .v7-special{max-width:820px;margin:0 auto;gap:12px}.v7-special-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#b5c1d8;font-size:.84rem;font-weight:700;letter-spacing:.07em}
 .v7-event-panel{--event-accent:#8bbaff;--event-glow:#2f5b964d;position:relative;isolation:isolate;display:grid;justify-items:center;gap:17px;text-align:center;padding:clamp(20px,4vw,40px);overflow:hidden;border-radius:24px;border:1px solid var(--event-accent);background:radial-gradient(ellipse at 50% -20%,var(--event-glow),transparent 65%),linear-gradient(150deg,#171e35,#0c1426);box-shadow:0 15px 55px #03061199,0 0 28px var(--event-glow)}
 .v7-event-panel::before{content:"";pointer-events:none;position:absolute;inset:0;z-index:-1;background:repeating-linear-gradient(125deg,transparent 0px,transparent 90px,var(--event-glow) 91px,transparent 93px);opacity:.2}
@@ -69,7 +69,7 @@
 .v7-alert-people{display:flex;gap:10px;justify-content:center;align-items:center}.v7-alert-people .avatar{height:75px;width:75px;border-radius:15px}.v7-alert-people>div{display:grid;justify-items:center;gap:5px;font-size:.86rem}
 @media(max-width:600px){.v7-event-panel{border-radius:17px;padding:18px 14px;gap:13px}.v7-event-emblem{width:58px;height:58px;border-radius:16px}.v7-event-emblem .v6-icon{width:32px;height:32px}.v7-event-people .avatar{width:61px;height:61px}.v7-choice-grid{grid-template-columns:1fr}.v7-choice{min-height:48px}.v7-event-people>div{padding:8px 6px}.v7-event-panel h2{font-size:clamp(1.35rem,5.6vw,1.8rem)}.v7-boss-ability{align-items:flex-start;flex-direction:column;gap:5px}.v7-boss-ability small{text-align:left}.v7-form-row{grid-template-columns:minmax(0,1fr) 98px}.v7-playing .party-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v7-playing .party-token{min-height:76px}.v7-playing .command-dock{padding:7px;gap:6px;bottom:max(0px,env(safe-area-inset-bottom))}.v7-tv .question h2,.v7-tv .v5-event-card h2,.v7-tv .v7-event-panel h2{font-size:clamp(1.4rem,7vw,2.2rem)}.v7-tv .v7-event-panel{padding:17px 13px}.v7-tv .party-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v7-tv .party-token .avatar{width:48px;height:48px}.v7-tv .v7-event-people .avatar{width:65px;height:65px}.v7-tv .question,.v7-tv .v5-event-card{padding:19px}.v7-lobby-actions button{flex:1}.v7-jackpot-prize{width:85px;height:104px}}
 .reduce .v7-avatar,.reduce .v7-avatar::after,.reduce .v7-enter,.reduce .v7-enter *,.reduce .v7-boss-cinematic::after,.reduce .v7-boss-hit,.reduce .v7-boss-attack{animation:none!important}
-@media(prefers-reduced-motion:reduce){.v7-avatar,.v7-avatar::after,.v7-enter,.v7-enter *,.v7-boss-cinematic::after,.v7-boss-hit,.v7-boss-attack{animation:none!important}.v7-avatar[data-reaction=idle]{background-image:url('v71-avatars-idle.webp')!important}.v7-avatar[data-reaction=celebrate]{background-image:url('v71-avatars-win.webp')!important}.v7-avatar[data-reaction=penalty]{background-image:url('v71-avatars-shock.webp')!important}.v7-avatar[data-reaction=sad]{background-image:url('v71-avatars-sad.webp')!important}.v7-avatar[data-reaction=relieved]{background-image:url('v71-avatars-relief.webp')!important}}
+@media(prefers-reduced-motion:reduce){.v7-avatar,.v7-avatar::after,.v7-enter,.v7-enter *,.v7-boss-cinematic::after,.v7-boss-hit,.v7-boss-attack{animation:none!important}.v7-avatar[data-reaction=idle]{background-image:url('v72-avatars-idle.webp')!important}.v7-avatar[data-reaction=celebrate]{background-image:url('v72-avatars-win.webp')!important}.v7-avatar[data-reaction=penalty]{background-image:url('v72-avatars-shock.webp')!important}.v7-avatar[data-reaction=sad]{background-image:url('v72-avatars-sad.webp')!important}.v7-avatar[data-reaction=relieved]{background-image:url('v72-avatars-relief.webp')!important}}
 
 /* V7.1: the party stickers have their own movement styles, not a shared bounce. */
 .v7-avatar{border-radius:15%;border-color:#4d566c;background-color:#101625}

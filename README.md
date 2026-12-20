@@ -70,3 +70,11 @@ Todos os 15 bosses têm 100 HP e até 8 fases. Cada acerto ou prova concluída c
 - 12 personagens redesenhados como figurinhas de zine underground, com seis estados ilustrados e movimentos próprios.
 - IDs dos personagens permanecem iguais; partidas, configurações, pontuações e histórico são preservados.
 - Novas artes compactadas em WebP e cache offline atualizado. Jogadores com redução de movimento continuam recebendo as expressões estáticas.
+
+## V7.2 — Ritmo e revisão editorial
+- Distribuição por faixa etária, com intervalo entre cartas adultas no modo Alternado e no máximo duas seguidas no modo Mais pesado quando há conteúdo alternativo elegível. Sorteios explícitos de categorias exclusivamente adultas são exceção.
+- Auditoria estrutural dos 16.800 itens locais, com prioridade para textos claros, famílias diferentes e conteúdo trabalhado. 1.683 entradas receberam substituições editoriais, incluindo 1.000 desafios e 400 duelos; 40 provas têm formato independente escrito diretamente. Os demais itens não foram revisados manualmente um a um; combinações fracas são evitadas no sorteio.
+- Aceitação e conclusão de desafios são ações distintas. Pontuação somente após conclusão confirmada.
+- Conquistas comuns ficam no álbum; grandes marcos agrupados, com intervalo de oito rodadas e opção silenciosa.
+- Seis atlas de expressões dos 12 mascotes redesenhados, e configuração responsiva por seção.
+- Teste de regressão: `node test-v72.cjs`.
