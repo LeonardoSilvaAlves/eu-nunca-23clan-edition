@@ -24,6 +24,9 @@ function v72Pick(pool,recent=[],limit=35){
  const avoid=new Set(recent.slice(-limit).map(v72Family));const fresh=pool.filter(q=>!avoid.has(v72Family(q)));
  // Prefer genuinely different stories, then prefer written/quality-checked content.
  let candidates=fresh.length?fresh:pool;
+ // V7.3: favor direct, demanding prompts inside the age class already selected.
+ const stronger=candidates.filter(q=>q.v73Strong);if(stronger.length)candidates=stronger;
+ const newStrong=candidates.filter(q=>q.v73Authored);if(newStrong.length&&Math.random()<.88)candidates=newStrong;
  const good=candidates.filter(q=>(q.v72Quality??2)>=2),ok=candidates.filter(q=>(q.v72Quality??2)>0);
  candidates=good.length?good:ok.length?ok:candidates;
  const curated=candidates.filter(q=>q.v72Curated),formats=recent.slice(-3).map(q=>q.v72Format).filter(Boolean);

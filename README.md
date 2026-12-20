@@ -78,3 +78,9 @@ Todos os 15 bosses têm 100 HP e até 8 fases. Cada acerto ou prova concluída c
 - Conquistas comuns ficam no álbum; grandes marcos agrupados, com intervalo de oito rodadas e opção silenciosa.
 - Seis atlas de expressões dos 12 mascotes redesenhados, e configuração responsiva por seção.
 - Teste de regressão: `node test-v72.cjs`.
+
+## V7.3 — Sem filtro de verdade
+- 333 entradas substituídas por conteúdo original: 99 cartas de Eu Nunca +18, 47 confissões adultas, 40 perguntas Sem Filtro, 80 desafios (40 por faixa etária) e 67 duelos.
+- Prioridade para textos adultos diretos e provas com objetivos e condições de conclusão, sem alterar o ritmo de alternância da V7.2. As cartas anteriores permanecem disponíveis quando o conjunto prioritário se esgota.
+- A participação é voluntária; os desafios não exigem contato físico não consentido, exposição de conversas particulares ou atividades perigosas. O contador é um registro simbólico, não obrigação de beber.
+- Executar `node test-v73.cjs` para validar contagem, prioridade, repetição, classificação etária e sorteio.
