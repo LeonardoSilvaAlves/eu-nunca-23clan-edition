@@ -15,6 +15,6 @@ for (const state of ['idle','win','shock','sad','focus','relief']) {
 for(let i=0;i<12;i++) assert.ok(css.includes('data-mascot="'+i+'"'));
 assert.ok(names.includes('data-mascot='));
 assert.ok(names.includes("V61_NAMES.map((_,i)=>'party'+i)"));
-assert.ok(sw.includes('eu-nunca-23clan-v7-3'));
+assert.ok(sw.includes('eu-nunca-23clan-v7-4'));
 for(const [,path] of sw.matchAll(/'(\.\/[^']+)'/g)) assert.ok(fs.existsSync(dir+path.split('?')[0]),path);
 console.log('PASS V7.1: six local expression atlases, all 12 personalized motion selectors, legacy mascot IDs, cache completeness.');

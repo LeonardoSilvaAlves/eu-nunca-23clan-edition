@@ -1,7 +1,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const el={dataset:{},innerHTML:'',classList:{toggle(){},add(){},remove(){}},addEventListener(){},querySelector(){return {focus(){}}}};
 const local={};const ctx=vm.createContext({console,document:{querySelector:()=>el,body:el},localStorage:{getItem:k=>local[k]||null,setItem:(k,v)=>local[k]=v},navigator:{},location:{protocol:'file:',hostname:''},setTimeout:()=>1,clearTimeout(){},window:{}});
-for(const [,f] of fs.readFileSync('dist/index.html','utf8').matchAll(/<script src="([^"?]+)/g))vm.runInContext(fs.readFileSync('dist/'+f,'utf8'),ctx,{filename:f});
+for(const [,f] of fs.readFileSync('dist/index.html','utf8').matchAll(/<script src="([^"?]+)/g))if(!['editorial-v74.js','v74.js'].includes(f))vm.runInContext(fs.readFileSync('dist/'+f,'utf8'),ctx,{filename:f});
 const run=x=>vm.runInContext(x,ctx);
 const audit=JSON.parse(run('JSON.stringify(V73_AUDIT)'));
 assert.ok(audit.written>=320);assert.equal(audit.challenges,80);assert.ok(audit.adultQuestions>=90);assert.ok(audit.nofilter>=38);

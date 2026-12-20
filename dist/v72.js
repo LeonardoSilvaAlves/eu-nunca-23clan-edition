@@ -25,16 +25,16 @@ function v72Pick(pool,recent=[],limit=35){
  // Prefer genuinely different stories, then prefer written/quality-checked content.
  let candidates=fresh.length?fresh:pool;
  // V7.3: favor direct, demanding prompts inside the age class already selected.
- const stronger=candidates.filter(q=>q.v73Strong);if(stronger.length)candidates=stronger;
- const newStrong=candidates.filter(q=>q.v73Authored);if(newStrong.length&&Math.random()<.88)candidates=newStrong;
+ const stronger=candidates.filter(q=>globalThis.V74_AUDIT?q.v74Strong:q.v73Strong);if(stronger.length)candidates=stronger;
+ const newStrong=candidates.filter(q=>q.v73Authored);if(!globalThis.V74_AUDIT&&newStrong.length&&Math.random()<.88)candidates=newStrong;
  const good=candidates.filter(q=>(q.v72Quality??2)>=2),ok=candidates.filter(q=>(q.v72Quality??2)>0);
  candidates=good.length?good:ok.length?ok:candidates;
  const curated=candidates.filter(q=>q.v72Curated),formats=recent.slice(-3).map(q=>q.v72Format).filter(Boolean);
  const diffFormat=candidates.filter(q=>q.v72Format&&!formats.includes(q.v72Format));
  if(diffFormat.length&&candidates.some(q=>q.v72Format))candidates=diffFormat;
- const authored=candidates.filter(q=>q.v72Handwritten);if(authored.length&&Math.random()<.40)candidates=authored;
+ const authored=candidates.filter(q=>q.v72Handwritten);if(!globalThis.V74_AUDIT&&authored.length&&Math.random()<.40)candidates=authored;
  const direct=candidates.filter(q=>q.v72Curated||q.v7Curated);
- if(direct.length&&Math.random()<.72)candidates=direct;
+ if(!globalThis.V74_AUDIT&&direct.length&&Math.random()<.72)candidates=direct;
  return pick(candidates);
 }
 function v72DeckPool(all,used,lookup){const known=new Set(used),available=all.filter(q=>!known.has(q.id));const valid=available.filter(q=>(q.v72Quality??2)>0);return valid.length?valid:all.some(q=>(q.v72Quality??2)>0)?all.filter(q=>(q.v72Quality??2)>0):available.length?available:all}

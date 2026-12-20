@@ -84,3 +84,10 @@ Todos os 15 bosses têm 100 HP e até 8 fases. Cada acerto ou prova concluída c
 - Prioridade para textos adultos diretos e provas com objetivos e condições de conclusão, sem alterar o ritmo de alternância da V7.2. As cartas anteriores permanecem disponíveis quando o conjunto prioritário se esgota.
 - A participação é voluntária; os desafios não exigem contato físico não consentido, exposição de conversas particulares ou atividades perigosas. O contador é um registro simbólico, não obrigação de beber.
 - Executar `node test-v73.cjs` para validar contagem, prioridade, repetição, classificação etária e sorteio.
+
+## V7.4 — revisão integral do banco
+- 16.800 cartas processadas por regras editoriais específicas da modalidade. 15.494 textos foram substituídos, 16.800 comentários mudaram; 1.000 perguntas e respostas do quiz mantidas por precisão factual. Conteúdo autoral forte da V7.3 foi preservado quando aplicável.
+- A composição combina cenários originais, perguntas diretas, consequências e provas com objetivos. A auditoria é programática, não uma alegação de que cada texto foi escrito/revisado manualmente. Variações de temas permanecem.
+- Todos os IDs, classificações etárias e contagens foram preservados. A seleção agora considera todos os itens revisados, sem privilegiar apenas o pequeno conjunto da V7.3.
+- Configurações → Dados → Conferir cartas do banco permite inspecionar o conteúdo local real com paginação e filtro de idade (respeitando o bloqueio de maioridade).
+- `node test-v74.cjs` verifica o banco completo, unicidade textual dentro de cada modalidade, comentários, opções, quiz, alternância e visualizador.
