@@ -54,3 +54,14 @@ Todos os 15 bosses têm 100 HP e até 8 fases. Cada acerto ou prova concluída c
 - Rivalidade exclusiva de 5 rodadas, duas perguntas por rodada (uma por rival), +10 por acerto e +15 de bônus ao vencedor. Empates não dão bônus. A partida principal pausa e volta no mesmo ponto.
 - Conquistas individuais e coletivas aparecem em notificações durante a partida com raridade, fanfarra própria e deduplicação por partida. Nenhuma conquista premia consumo de álcool.
 - Testes: `node test.cjs && node test-v5.cjs && node test-v6.cjs && node test-v61.cjs && node test-v62.cjs`.
+
+## V7 — Resenha evoluída
+
+- 12 mascotes com seis expressões ilustradas (72 poses) em WebP, com reações e transições animadas.
+- Sintonia de Amigos, Cúmplices, Revanche, Fantasma do Passado e Jackpot; diretor local de partida alterna eventos e evita repetições.
+- Rivalidade exclusiva em 5 rodadas (10 turnos), com quiz, desafio, palpite e criatividade.
+- 15 bosses com habilidades temáticas, golpes de 20 HP e críticos de 30 HP em fases determinadas; até 8 fases.
+- Novos motivos sonoros por evento, trilha de rivalidade e redução temporária do volume da música durante efeitos; as 15 trilhas dos bosses foram mantidas.
+- 11 conquistas novas com notificação, KPIs atualizados, modo TV e HUD adaptativa.
+- Editor de até 250 perguntas pessoais no navegador. 130 perguntas do banco reescritas diretamente; filtro de repetição por família de perguntas. As 16.800 entradas locais da V6.2 foram preservadas.
+- Testes: `for t in test*.cjs; do node "$t" || exit; done`.

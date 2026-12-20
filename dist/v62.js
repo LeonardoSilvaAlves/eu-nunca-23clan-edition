@@ -10,7 +10,7 @@ const v62EventCardOld=eventCard;eventCard=function(){const html=v62EventCardOld(
 function v62React(p,kind){
  if(!p)return;const token={kind};v62Reactions.set(p.id,token);
  let visible=false;for(const el of document.querySelectorAll?.('[data-v62-player]')||[])if(el.dataset.v62Player===p.id){el.dataset.reaction=kind;visible=true}
- if(!visible&&screen==='game'&&!st?.v5Rival?.v62&&!st?.v6Alerts?.length){const main=app.querySelector?.('main');main?.insertAdjacentHTML?.('beforeend','<div class="v62-reaction-toast" data-v62-reaction-toast="'+esc(p.id)+'" role="status">'+avatar(p)+'<b>'+esc(p.name)+'</b><span>'+({celebrate:'Mandou bem!',penalty:'Prenda registrada',relieved:'Se livrou!'})[kind]+'</span></div>')}
+ if(!visible&&screen==='game'&&!st?.v5Rival?.v62&&!st?.v6Alerts?.length){const main=app.querySelector?.('main');main?.insertAdjacentHTML?.('beforeend','<div class="v62-reaction-toast" data-v62-reaction-toast="'+esc(p.id)+'" role="status">'+avatar(p)+'<b>'+esc(p.name)+'</b><span>'+({celebrate:'Mandou bem!',penalty:'Prenda registrada',relieved:'Se livrou!',sad:'Não foi dessa vez!'})[kind]+'</span></div>')}
  setTimeout(()=>{if(v62Reactions.get(p.id)!==token)return;v62Reactions.delete(p.id);for(const el of document.querySelectorAll?.('[data-v62-reaction-toast]')||[])if(el.dataset.v62ReactionToast===p.id)el.remove();for(const el of document.querySelectorAll?.('[data-v62-player]')||[])if(el.dataset.v62Player===p.id)el.dataset.reaction='idle'},3200);
 }
 function v62Counts(){return new Map((st?.players||[]).map(p=>[p.id,p.penalties||0]))}
