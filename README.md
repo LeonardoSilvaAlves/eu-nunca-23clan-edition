@@ -46,3 +46,11 @@ Todos os 15 bosses têm 100 HP e até 8 fases. Cada acerto ou prova concluída c
 - Quebra de regra registra +1 shot simbólico no modo adulto com álcool, exceto quando uma imunidade é consumida. O consumo físico é sempre opcional.
 - Configurações com abas, mixagem e prévias; HUD enxuta; 12 avatares ilustrados originais; efeitos musicais próprios por evento, com arranjos de notificação mais longos.
 - Teste: `node test.cjs && node test-v5.cjs && node test-v6.cjs && node test-v61.cjs`.
+
+## V6.2 — Rivalidade, avatares e expansão
+- 16.800 itens locais: 5.000 perguntas Eu Nunca (2.000 +18), 1.000 confissões (600 +18), 1.000 desafios (400 +18), 1.000 quizzes e 8.800 itens dos decks especiais (incluindo 200 regras). São combinações de cenários e temas, não 16.800 textos revisados individualmente. Os quizzes usam fatos selecionados, geografia invertida e raciocínio; recomenda-se revisão factual/editorial humana.
+- 20 cartas colecionáveis; as novas cartas têm efeitos reais, raridades e sorteio elegível.
+- 12 avatares com quatro estados animados GIF (repouso, comemoração, reação a prenda registrada e alívio), criados com movimento das ilustrações anteriores. Regenerar com `./animate-avatars.sh` (ImageMagick).
+- Rivalidade exclusiva de 5 rodadas, duas perguntas por rodada (uma por rival), +10 por acerto e +15 de bônus ao vencedor. Empates não dão bônus. A partida principal pausa e volta no mesmo ponto.
+- Conquistas individuais e coletivas aparecem em notificações durante a partida com raridade, fanfarra própria e deduplicação por partida. Nenhuma conquista premia consumo de álcool.
+- Testes: `node test.cjs && node test-v5.cjs && node test-v6.cjs && node test-v61.cjs && node test-v62.cjs`.
