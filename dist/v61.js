@@ -1,9 +1,9 @@
 'use strict';
 /* V6.1 — scoring, fair cards, accessible controls and event-specific sound design. */
-const V61_NAMES=['Cogumelo viajante','Isqueiro estressado','Gato brisado','Copinho torto','Limão debochado','Gelo pistola','Globo de festa','Flamingo do rolê','Guaxinim da madrugada','Pizza sorridente','Pato surtado','Fantasma do after'];
+const V61_NAMES=['Cogumelo chapado','Isqueiro surtado','Gato brisado','Copo americano','Limão debochado','Gelo derrotado','Globo do baile','Flamingo do rolê','Gambá da madrugada','Pizza de ontem','Pombo noiado','Caveira do after'];
 const V61_FACES=V61_NAMES.map((_,i)=>'party'+i);
 const V61_OLD_FACE={person:0,skull:1,ghost:2,flame:3,crown:4,mask:5,bolt:6,eye:7,shield:8,brain:9};
-const v61AvatarOld=avatar;avatar=function(p){let i=V61_FACES.indexOf(p.face);if(i<0)i=V61_OLD_FACE[p.face]??-1;if(i===-1)return v61AvatarOld(p);return '<div class="avatar v61-avatar" role="img" aria-label="'+V61_NAMES[i]+'" style="--ax:'+((i%4)/3*100)+'%;--ay:'+(Math.floor(i/4)*50)+'%"></div>'};
+const v61AvatarOld=avatar;avatar=function(p){let i=V61_FACES.indexOf(p.face);if(i<0)i=V61_OLD_FACE[p.face]??-1;if(i===-1)return v61AvatarOld(p);return '<div class="avatar v61-avatar" data-mascot="'+i+'" role="img" aria-label="'+V61_NAMES[i]+'" style="--ax:'+((i%4)/3*100)+'%;--ay:'+(Math.floor(i/4)*50)+'%"></div>'};
 const V61_CARDS={
  convocacao:['⚡','Convocação','Sorteia outra pessoa para encarar um desafio.','Rara'],
  arquivo:['👁','Arquivo secreto','Sorteia outra pessoa para uma confissão.','Comum'],

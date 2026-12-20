@@ -27,7 +27,7 @@ run("st.event=null;v5Create('likely');v5Complete(true,[st.players[0].id])");asse
 assert.equal(run('v61Metrics(st).points'),20);assert.equal(run('v61Metrics(st).shots'),3);assert.equal(run('v61Metrics(st).rounds'),1);assert.equal(run('v61Metrics(st).rules'),2);assert.equal(run('v61Metrics(st).events'),4);
 run("open('stats')");assert.ok(el.innerHTML.includes('Como ganhar pontos?'));assert.ok(el.innerHTML.includes('Pontos totais'));
 run("open('settings')");for(const t of ['partida','eventos','audio','interface','dados']){act('v61tab',{tab:t});assert.ok(el.innerHTML.includes('v61-settings-content'))}
-run("open('setup')");act('v6avatar',{i:'0'});assert.ok(el.innerHTML.includes('Cogumelo viajante'));act('v61avatarpick',{i:'3'});assert.equal(run('draft[0].face'),'party3');
+run("open('setup')");act('v6avatar',{i:'0'});assert.ok(el.innerHTML.includes('Cogumelo chapado'));act('v61avatarpick',{i:'3'});assert.equal(run('draft[0].face'),'party3');
 assert.equal(run('V61_FACES.length'),12);assert.equal(run('Object.keys(V5_CARDS).length'),10);
 assert.ok(run('Object.keys(V61_SOUNDS).length>=25'));assert.equal(run('v61Rank(250).name'),'Resenha engatada');
 console.log('PASS V6.1: six random card mechanics, owner exclusion, no eligible target, rule counts + shield, points != shots, actual KPIs, settings tabs, avatar selector, audio tracks and rank labels.');

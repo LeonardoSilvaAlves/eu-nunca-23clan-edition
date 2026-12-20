@@ -65,3 +65,8 @@ Todos os 15 bosses têm 100 HP e até 8 fases. Cada acerto ou prova concluída c
 - 11 conquistas novas com notificação, KPIs atualizados, modo TV e HUD adaptativa.
 - Editor de até 250 perguntas pessoais no navegador. 130 perguntas do banco reescritas diretamente; filtro de repetição por família de perguntas. As 16.800 entradas locais da V6.2 foram preservadas.
 - Testes: `for t in test*.cjs; do node "$t" || exit; done`.
+
+## V7.1 — Resenha Edition
+- 12 personagens redesenhados como figurinhas de zine underground, com seis estados ilustrados e movimentos próprios.
+- IDs dos personagens permanecem iguais; partidas, configurações, pontuações e histórico são preservados.
+- Novas artes compactadas em WebP e cache offline atualizado. Jogadores com redução de movimento continuam recebendo as expressões estáticas.
