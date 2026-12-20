@@ -91,3 +91,11 @@ Todos os 15 bosses têm 100 HP e até 8 fases. Cada acerto ou prova concluída c
 - Todos os IDs, classificações etárias e contagens foram preservados. A seleção agora considera todos os itens revisados, sem privilegiar apenas o pequeno conjunto da V7.3.
 - Configurações → Dados → Conferir cartas do banco permite inspecionar o conteúdo local real com paginação e filtro de idade (respeitando o bloqueio de maioridade).
 - `node test-v74.cjs` verifica o banco completo, unicidade textual dentro de cada modalidade, comentários, opções, quiz, alternância e visualizador.
+
+## V7.5 — curadoria da resenha adulta
+- O baralho ativo foi reduzido de 16.800 itens para **474 cartas**: 396 novas cartas autorais e 78 quizzes selecionados do acervo original; 226 cartas marcadas +18.
+- Diagnóstico: 5.000 perguntas tinham somente 354 famílias editoriais e 16 comentários diferentes; 1.000 Sem Filtro tinham 120 famílias e 28 comentários. As famílias são etiquetas do gerador anterior, não uma equivalência semântica perfeita.
+- Curadoria manual do novo texto e dos comentários, análise estrutural automática do acervo anterior. Não houve leitura humana, carta a carta, de todos os 16.800 textos anteriores. Nenhum gerador combinatório é usado no baralho ativo padrão.
+- As 18 modalidades originais continuam disponíveis. Cada carta ativa tem um comentário exclusivo e contextualizado; desafios apresentam condições concretas, sem exigir contato íntimo, exposição de mensagens privadas ou publicação externa.
+- A classificação adulta e as regras de alternância da versão anterior foram preservadas; as configurações permitem auditoria do baralho real. As cartas retiradas permanecem no código-fonte e nos mapas de histórico para compatibilidade, mas não entram em novos sorteios. Partidas longas podem voltar a sortear cartas quando o baralho daquela modalidade terminar.
+- Teste da versão atual: `node test-v75.cjs`. Testes de versões anteriores continuam analisando seus respectivos bancos históricos.

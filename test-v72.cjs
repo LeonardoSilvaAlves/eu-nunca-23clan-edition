@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const el={dataset:{},innerHTML:'',classList:{toggle(){},add(){},remove(){}},addEventListener(){},querySelector(){return {focus(){}}}};
 let local={};const ctx=vm.createContext({console,document:{querySelector:()=>el,body:el},localStorage:{getItem:k=>local[k]||null,setItem:(k,v)=>local[k]=v},navigator:{},location:{protocol:'file:',hostname:''},setTimeout:()=>1,clearTimeout(){},window:{}});
 const files=[...fs.readFileSync('dist/index.html','utf8').matchAll(/<script src="([^"?]+)/g)].map(x=>x[1]);
-for(const f of files)vm.runInContext(fs.readFileSync('dist/'+f,'utf8'),ctx,{filename:f});
+for(const f of files)if(!["curation-v75.js","v75.js"].includes(f))vm.runInContext(fs.readFileSync('dist/'+f,'utf8'),ctx,{filename:f});
 const run=x=>vm.runInContext(x,ctx);
 assert.equal(run('V72_AUDIT.total'),16800);
 assert.equal(run('CHALLENGES.filter(q=>q.seconds&&q.v72Curated).length'),1000);

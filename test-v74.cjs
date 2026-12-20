@@ -3,6 +3,7 @@ const el={dataset:{},innerHTML:'',classList:{toggle(){},add(){},remove(){}},addE
 const local={};const ctx=vm.createContext({console,document:{querySelector:()=>el,body:el},localStorage:{getItem:k=>local[k]||null,setItem:(k,v)=>local[k]=v},navigator:{},location:{protocol:'file:',hostname:''},setTimeout:()=>1,clearTimeout(){},window:{}});
 const run=x=>vm.runInContext(x,ctx);
 for(const [,f] of fs.readFileSync('dist/index.html','utf8').matchAll(/<script src="([^"?]+)/g)){
+ if(['curation-v75.js','v75.js'].includes(f))continue;
  if(f==='editorial-v74.js')run('globalThis.beforeV74=JSON.stringify(TRIVIA.map(q=>[q.id,q.v72Text||q.shortText||q.text,q.answer,q.options]));globalThis.beforeAge=JSON.stringify(Object.values({QUESTIONS,CONFESSIONS,CHALLENGES,TRIVIA,...V5_BANKS}).flat().map(q=>[q.id,q.ageRating]))');
  vm.runInContext(fs.readFileSync('dist/'+f,'utf8'),ctx,{filename:f});
 }
