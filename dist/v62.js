@@ -121,6 +121,7 @@ function v62UseCard(id,i){
  persist();open('game');return true;
 }
 const v62OldAction=handleV5Action;handleV5Action=function(a,b){
+ if(a==='v6dismiss'){const handled=v62OldAction(a,b);if(!st?.v6Alerts?.length){const r=st?.v5Rival,e=st?.event;if(r?.v62&&r.result)v62React(v5P(r.ids[r.turn%2]),r.result.ok?'celebrate':r.result.penalty?'penalty':'relieved');else if(e?.result)v62React(v5P(e.player),e.result.ok?'celebrate':e.result.penalty?'penalty':'relieved')}return handled}
  if(a==='v62rival'){open('game');v62StartRival();return true}
  if(st?.v5Rival?.v62){
   if(a==='v62answer'){v62RivalAnswer(Number(b.dataset.i));return true}
