@@ -39,3 +39,10 @@ Todos os 15 bosses têm 100 HP e até 8 fases. Cada acerto ou prova concluída c
 - UI responsiva, PWA/offline, artes WebP compactadas. Dados locais anteriores continuam usando a mesma chave de armazenamento.
 - Testes: `node test.cjs && node test-v5.cjs && node test-v6.cjs`.
 - Qualquer participante pode pular uma atividade. O contador do modo com álcool é simbólico, não uma obrigação de consumo.
+
+## V6.1 — Correções de madrugada
+- Sem Migué, Troca de Papéis e eventos de cartas excluem o dono; caso não haja outro alvo elegível, a carta não é consumida. Quatro novas cartas (Convocação, Arquivo secreto, Sabichão e Parceiro de rolê).
+- KPIs por resultado registrado e contadores de pontos e prendas separados. Pontos: +10 em quiz certo, confissão feita, desafio aceito e atividades individuais bem-sucedidas; +20 por vitória de boss, +15 por rivalidade vencida. Opiniões/Eu Nunca e shots não rendem pontos. XP coletivo com títulos de progressão. As pontuações V6 existentes são preservadas e os sucessos clássicos anteriores recebem os pontos faltantes na migração.
+- Quebra de regra registra +1 shot simbólico no modo adulto com álcool, exceto quando uma imunidade é consumida. O consumo físico é sempre opcional.
+- Configurações com abas, mixagem e prévias; HUD enxuta; 12 avatares ilustrados originais; efeitos musicais próprios por evento, com arranjos de notificação mais longos.
+- Teste: `node test.cjs && node test-v5.cjs && node test-v6.cjs && node test-v61.cjs`.
